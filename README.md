@@ -1,36 +1,42 @@
 # Gesture-Controlled Virtual Archery
 
-Real-time computer vision archery game built with Python, OpenCV, MediaPipe, and NumPy. The game tracks a single hand through the webcam, lets you pinch to grab the arrow, pull back to aim, and release to shoot at targets on the right side of the screen.
+Gesture-Controlled Virtual Archery is a real-time computer vision game built with Python, OpenCV, MediaPipe, and NumPy. It uses a webcam to detect a single hand, recognizes a pinch gesture between the thumb and index finger, and turns that motion into a playable archery experience.
+
+## Overview
+
+Pinch to grab the arrow, pull back to aim, and release to fire. The shot travels with projectile motion, the arrow rotates in flight, and targets award score based on how accurately they are hit. The game is designed to run entirely from webcam input with no keyboard or mouse required during play.
 
 ## Features
 
-- Single-hand tracking with thumb-index pinch detection
-- Pull-back shooting with projectile motion and gravity
-- Rotating arrow with visual flight feedback
-- Multiple targets with hit scoring based on accuracy
-- Live score, arrow count, and automatic round reset
-- Visual bow, targets, and particle hit effects
+- Real-time single-hand tracking
+- Thumb-index pinch detection for grabbing and shooting
+- Pull-back aiming with power-based launch velocity
+- Projectile motion with gravity
+- Arrow rotation aligned to flight direction
+- Multiple targets with accuracy-based scoring
+- Live score, arrow count, and round reset
+- Visual bow, target, and hit-effect rendering
 
 ## Requirements
 
-- Python 3.13 or compatible Python 3.10+
+- Python 3.10 or later
 - Webcam
-- Packages:
-	- `opencv-python`
-	- `mediapipe`
-	- `numpy`
+- Python packages:
+  - `opencv-python`
+  - `mediapipe`
+  - `numpy`
 
-The project uses the MediaPipe hand landmarker model stored in `assets/hand_landmarker.task`. If that file is missing, the tracker will download it automatically the first time you run the app.
+The hand-tracking model is stored at `assets/hand_landmarker.task`. If it is missing, the application downloads it automatically on first launch.
 
-## Install
+## Installation
 
-From the project root:
+From the project root, install the required packages:
 
 ```bash
 pip install opencv-python mediapipe numpy
 ```
 
-If you want to use the exact interpreter configured in this workspace:
+If you want to use the Python interpreter configured in this workspace:
 
 ```bash
 C:/Python313/python.exe -m pip install opencv-python mediapipe numpy
@@ -38,24 +44,26 @@ C:/Python313/python.exe -m pip install opencv-python mediapipe numpy
 
 ## Run
 
+Start the game from the project root:
+
 ```bash
 python main.py
 ```
 
-If `python` points to a different interpreter on your machine, run:
+If your system `python` command points to a different interpreter, run:
 
 ```bash
 C:/Python313/python.exe main.py
 ```
 
-## How To Play
+## Gameplay
 
-1. Open the app and allow webcam access.
-2. Move one hand into the camera view.
-3. Bring thumb and index finger close together to grab the arrow.
+1. Launch the application and allow webcam access.
+2. Place one hand in front of the camera.
+3. Bring your thumb and index finger together to grab the arrow.
 4. Pull the pinched fingers back to aim and build power.
-5. Release the pinch to launch the arrow.
-6. Hit targets to earn points and cycle through rounds.
+5. Release the pinch to fire the arrow.
+6. Hit targets to earn points and continue through rounds.
 
 ## Controls
 
@@ -65,21 +73,33 @@ C:/Python313/python.exe main.py
 
 ## Project Structure
 
-- `main.py` - game loop, rendering, scoring, round logic
-- `hand_tracker.py` - MediaPipe-based hand tracking and pinch detection
-- `arrow.py` - arrow state, projectile motion, and drawing
-- `target.py` - target spawning, collision, and score values
-- `utils.py` - image helpers, overlays, and math utilities
-- `assets/` - bow, arrow, target artwork, and the hand landmarker model
+- `main.py` - application entry point, rendering, scoring, and round flow
+- `hand_tracker.py` - MediaPipe hand tracking and pinch detection
+- `arrow.py` - arrow state, physics, and drawing
+- `target.py` - target placement, collision handling, and score values
+- `utils.py` - image helpers, overlays, and utility functions
+- `assets/` - optional artwork and the cached hand landmarker model
+
+## Assets
+
+The application can operate without custom artwork, but the following files improve the presentation:
+
+- `assets/bow.png`
+- `assets/target.png`
+- `assets/hand_landmarker.task`
+
+If the model file is missing, it is downloaded automatically. The visual art files are optional and the game falls back to built-in shapes if they are not present.
 
 ## Notes
 
-- The game is designed for a single hand.
-- Targets respawn automatically after a round ends.
-- If the webcam fails to open, make sure no other app is using it.
+- The game is tuned for a single hand.
+- Targets respawn automatically when a round ends.
+- Better lighting improves tracking stability.
+- Keep your hand fully visible for the most reliable results.
 
 ## Troubleshooting
 
-- If you see an import error, reinstall the packages with the same Python interpreter used to run the game.
-- If the hand tracker takes a moment on first launch, it may be downloading the MediaPipe model.
-- If the game window opens but tracking feels unstable, improve lighting and keep your hand fully visible.
+- If the application fails to start, verify that the required packages are installed in the same Python environment you are using to run it.
+- If webcam access fails, close other applications that may already be using the camera.
+- If hand tracking is slow on first launch, the model may still be downloading.
+- If tracking is unstable, increase lighting and keep your hand centered in frame.
